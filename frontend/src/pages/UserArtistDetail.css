@@ -1,0 +1,40 @@
+.hover-bg-dark:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.hover-text-white:hover {
+  color: white !important;
+}
+
+.hover-bg-white-10:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.bg-gradient-green {
+  background: linear-gradient(135deg, #1db954, #1ed760);
+}
+
+.transition-all {
+  transition: all 0.2s ease;
+}
+
+.group-hover\:opacity-100:hover {
+  opacity: 1 !important;
+}
+
+/* Optional: make the play icon appear only on hover (Spotify style) */
+.song-row {
+  position: relative;
+}
+
+.song-row .play-icon-hover {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.flex-grow-1.overflow-auto {
+  padding-bottom: 120px !important;   /* This creates space for PlayerBar */
+}
+
+.song-row:hover .play-icon-hover {
+  opacity: 1;
+}

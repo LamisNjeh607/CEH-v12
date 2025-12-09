@@ -1,0 +1,353 @@
+/* src/pages/UserLibrary.css */
+
+/* === ROOT & LAYOUT === */
+.library-root {
+  display: flex;
+  min-height: 100vh;
+  background: #121212;
+  color: white;
+  font-family: 'Circular Std', -apple-system-font, sans-serif;
+}
+
+.library-main {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.library-bg {
+  min-height: 100%;
+  padding-bottom: 120px;
+  background: #121212;
+}
+
+/* Liked Songs Gradient Background */
+.liked-bg {
+  background: linear-gradient(135deg, #450af5 0%, #8e0bf5 30%, #121212 70%);
+}
+
+/* === HEADER === */
+.library-title {
+  font-size: 6rem !important;
+  font-weight: 900 !important;
+  margin: 0 !important;
+}
+
+/* === TABS === */
+.library-tabs .MuiTab-root {
+  color: white !important;
+  text-transform: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  opacity: 0.7;
+  padding: 12px 24px !important;
+}
+
+.library-tabs .MuiTab-root.Mui-selected {
+  opacity: 1;
+}
+
+.library-tabs .MuiTabs-indicator {
+  background: #1ed760 !important;
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* === LIKED SONGS HEADER === */
+.liked-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.liked-cover {
+  width: 280px;
+  height: 280px;
+  background: linear-gradient(135deg, #450af5, #8e0bf5);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 140px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.liked-title {
+  font-size: 8rem !important;
+  font-weight: 900 !important;
+  line-height: 0.9;
+  margin: 0 !important;
+}
+
+.liked-meta {
+  font-size: 1.5rem;
+  color: #b3b3b3;
+  margin-top: 16px;
+}
+
+/* === BIG PLAY BUTTON === */
+.play-shuffle {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.big-play-btn {
+  background: #1ed760 !important;
+  color: black !important;
+  width: 80px !important;
+  height: 80px !important;
+  box-shadow: 0 8px 20px rgba(30, 215, 96, 0.5) !important;
+  transition: all 0.3s ease !important;
+}
+
+.big-play-btn:hover {
+  background: white !important;
+  transform: scale(1.06) !important;
+}
+
+/* === SONG LIST === */
+.song-list {
+  background: #181818;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.song-item {
+  padding: 16px 24px !important;
+  transition: background 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.song-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.song-item.active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Hover Play/Pause Button (Green) */
+.play-pause-btn {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: #1ed760 !important;
+}
+
+.song-item:hover .play-pause-btn {
+  opacity: 1 !important;
+}
+
+/* Active Song Text */
+.text-green {
+  color: #1ed760 !important;
+  font-weight: 700 !important;
+}
+
+/* Pulsing Indicator */
+.pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* === PLAYLISTS GRID === */
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+  padding: 20px 0;
+}
+
+.playlist-card-wide {
+  border-radius: 16px !important;
+  overflow: hidden;
+  background: #181818 !important;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.playlist-card-wide:hover {
+  background: #282828 !important;
+  transform: translateY(-10px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7) !important;
+}
+
+.playlist-cover-wrapper {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  background: #000;
+}
+
+.playlist-cover-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.playlist-card-wide:hover img {
+  transform: scale(1.08);
+}
+
+.placeholder-cover {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #333 0%, #121212 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 90px;
+}
+
+/* Floating Play Button */
+.play-btn-floating {
+  position: absolute !important;
+  right: 16px;
+  bottom: 16px;
+  background: #1ed760 !important;
+  color: black !important;
+  width: 64px !important;
+  height: 64px !important;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s cubic-bezier(0.3, 0.8, 0.3, 1.3) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7) !important;
+}
+
+.playlist-card-wide:hover .play-btn-floating {
+  opacity: 1 !important;
+  transform: translateY(-12px) scale(1.1) !important;
+}
+
+.play-btn-floating:hover {
+  background: white !important;
+  transform: translateY(-12px) scale(1.18) !important;
+}
+
+.play-btn-floating svg {
+  font-size: 36px !important;
+  margin-left: 4px;
+}
+
+/* Playlist Info */
+.playlist-info {
+  padding: 20px !important;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.playlist-name {
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  color: white !important;
+  margin-bottom: 8px !important;
+  line-height: 1.2;
+}
+
+.playlist-details {
+  color: #b3b3b3 !important;
+  font-size: 1rem;
+}
+
+/* === EMPTY & LOADER STATES === */
+.empty-state,
+.loader {
+  text-align: center;
+  padding: 120px 20px;
+  color: #666;
+}
+
+.empty-state svg {
+  font-size: 140px;
+  margin-bottom: 24px;
+  color: #555;
+}
+
+/* === SECTION HEADER === */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 960px) {
+  .playlist-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .playlist-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+  .playlist-cover-wrapper {
+    height: 240px;
+  }
+
+  .liked-title {
+    font-size: 5rem !important;
+  }/* Ensure proper spacing for player bar */
+.library-main {
+  min-height: calc(100vh - 80px);
+  transition: padding-bottom 0.3s ease;
+}
+
+/* Active song styling */
+.song-item.active {
+  background: rgba(30, 215, 96, 0.1) !important;
+}
+
+.text-green {
+  color: #1ed760 !important;
+}
+
+/* Pulse animation for playing song */
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.pulse {
+  animation: pulse 1.5s infinite;
+}
+.flex-grow-1.overflow-auto {
+  padding-bottom: 120px !important;   /* This creates space for PlayerBar */
+}
+}

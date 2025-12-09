@@ -1,0 +1,224 @@
+/* src/pages/AddAlbumWithSongs.css */
+.add-album-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.add-album-container h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+.add-album-container > p {
+  color: #666;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+/* Back button */
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  color: #666;
+  transition: all 0.2s;
+  border-radius: 8px;
+}
+
+.back-btn:hover {
+  background: #f0f0f0;
+  color: #000;
+}
+
+/* Error message */
+.error-text {
+  background: #fee;
+  color: #d32f2f;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #ffcdd2;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+/* Form styling */
+.form-group,
+.songs-section {
+  margin-bottom: 2rem;
+}
+
+.form-group label,
+.songs-section > label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  transition: all 0.2s;
+  background: #fafafa;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #6c5ce7;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+}
+
+/* Song rows */
+.song-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  animation: slideDown 0.3s ease-out;
+}
+
+.song-input-row input {
+  flex: 1;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background: #fafafa;
+  transition: all 0.2s;
+}
+
+.song-input-row input:focus {
+  outline: none;
+  border-color: #6c5ce7;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+}
+
+.remove-btn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.remove-btn:hover {
+  background: #ee5253;
+  transform: scale(1.1);
+}
+
+/* Add another song button */
+.add-song-btn {
+  background: none;
+  border: 2px dashed #a29bfe;
+  color: #6c5ce7;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 8px;
+}
+
+.add-song-btn:hover {
+  background: rgba(108, 92, 231, 0.08);
+  border-color: #6c5ce7;
+}
+
+/* Action buttons */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.form-actions button {
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 140px;
+}
+
+.form-actions button[type="button"] {
+  background: #f5f5f5;
+  color: #666;
+  border: 2px solid #e0e0e0;
+}
+
+.form-actions button[type="button"]:hover:not(:disabled) {
+  background: #e0e0e0;
+  color: #000;
+}
+
+.form-actions .btn-primary {
+  background: #6c5ce7;
+  color: white;
+  border: none;
+}
+
+.form-actions .btn-primary:hover:not(:disabled) {
+  background: #5f4fd0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 92, 231, 0.3);
+}
+
+.form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Animation for new song fields */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .add-album-container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .song-input-row {
+    flex-direction: column;
+  }
+  
+  .remove-btn {
+    width: 100%;
+    border-radius: 12px;
+    height: 44px;
+  }
+}

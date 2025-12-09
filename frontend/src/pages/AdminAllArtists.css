@@ -1,0 +1,295 @@
+/* src/pages/AdminAllArtists.css — ULTRA PREMIUM SPOTIFY CLONE 2025 */
+.all-artists-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #121212 0%, #0a0a0a 100%);
+  color: white;
+  font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 40px 20px;
+}
+
+/* HEADER */
+.artists-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto 48px auto;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.artists-header h1 {
+  font-size: 52px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #1db954, #1ed760);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0;
+  letter-spacing: -1.5px;
+  text-shadow: 0 4px 20px rgba(29, 185, 84, 0.3);
+}
+
+.artist-count {
+  font-size: 18px;
+  color: #b3b3b3;
+  font-weight: 500;
+}
+
+/* DASHBOARD & ADD BUTTONS */
+.dashboard-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(29, 185, 84, 0.15);
+  color: #1db954;
+  border: 1.5px solid #1db954;
+  border-radius: 500px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.dashboard-btn:hover {
+  background: #1db954;
+  color: black;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(29, 185, 84, 0.4);
+}
+
+.add-artist-btn {
+  background: #1db954;
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 500px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(29, 185, 84, 0.4);
+}
+
+.add-artist-btn:hover {
+  background: #1ed760;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(29, 185, 84, 0.5);
+}
+
+/* SEARCH BAR */
+.search-container {
+  max-width: 720px;
+  margin: 40px auto 60px;
+}
+
+.search-wrapper {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #b3b3b3;
+  width: 24px;
+  height: 24px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 20px 70px 20px 64px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  background: #242424;
+  border: 2px solid transparent;
+  border-radius: 500px;
+  color: white;
+  outline: none;
+  transition: all 0.4s ease;
+}
+
+.search-input:focus {
+  background: #2a2a2a;
+  border-color: #1db954;
+  box-shadow: 0 0 0 4px rgba(29, 185, 84, 0.25);
+}
+
+.clear-search {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #333;
+  border: none;
+  color: #b3b3b3;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ARTISTS GRID */
+.artists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: stretch; /* Ensures all cards stretch to same height */
+}
+
+/* CARD — PREMIUM SPOTIFY EXPERIENCE */
+.artist-card {
+  background: #181818;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Critical: card takes full height of grid row */
+}
+
+.artist-card:hover {
+  background: #282828;
+  transform: translateY(-12px);
+  box-shadow: 0 24px 48px rgba(29, 185, 84, 0.25);
+}
+
+.artist-image-wrapper {
+  position: relative;
+  margin: 16px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #282828;
+  flex-shrink: 0; /* Image never shrinks */
+}
+
+.artist-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.artist-card:hover .artist-avatar {
+  transform: scale(1.08);
+}
+
+/* Floating Play Button */
+.play-overlay {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  background: #1db954;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateY(10px) scale(0.8);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.artist-card:hover .play-overlay {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.play-overlay svg {
+  width: 28px;
+  height: 28px;
+  fill: black;
+  margin-left: 2px;
+}
+
+/* ARTIST INFO — FULL NAME ALWAYS VISIBLE */
+.artist-info {
+  padding: 20px 16px 28px;
+  text-align: center;
+  flex-grow: 1;                    /* Takes all remaining space */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;         /* Vertically centers content */
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 0 0 12px 12px;
+}
+
+/* THE KEY: FULLY VISIBLE ARTIST NAME */
+
+.song-count {
+  margin: 0;
+  color: #b3b3b3;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* STATES */
+.loading-state,
+.error-state,
+.empty-state {
+  text-align: center;
+  padding: 120px 20px;
+  color: #b3b3b3;
+}
+
+.loading-state .spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid #282828;
+  border-top: 5px solid #1db954;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 24px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .artists-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .header-content {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .artists-grid {
+   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .artist-name {
+    font-size: 0.9rem;
+  }
+
+  .artist-info {
+    padding: 16px 12px 20px;
+  }
+}

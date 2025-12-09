@@ -1,0 +1,228 @@
+/* src/pages/AdminArtistDetails.css — ULTRA PREMIUM SPOTIFY ADMIN */
+.admin-artist-details {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #121212 0%, #0a0a0a 100%);
+  color: white;
+  font-family: 'Circular Std', sans-serif;
+  padding: 40px 20px;
+}
+
+.header-section {
+  max-width: 1400px;
+  margin: 0 auto 40px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: rgba(29, 185, 84, 0.15);
+  color: #1db954;
+  border: 2px solid #1db954;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.back-btn:hover {
+  background: #1db954;
+  color: black;
+  transform: translateY(-3px);
+}
+
+.artist-hero {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto 80px;
+  align-items: center;
+}
+
+.artist-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+  transition: all 0.6s;
+}
+
+.artist-image img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 40px 80px rgba(29, 185, 84, 0.3);
+}
+
+.artist-name {
+  font-size: 6rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #1db954, #1ed760);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin: 0 0 20px;
+  letter-spacing: -2px;
+}
+
+.artist-bio {
+  font-size: 1.4rem;
+  color: #b3b3b3;
+  line-height: 1.7;
+  max-width: 800px;
+  margin-bottom: 40px;
+}
+
+.stats-grid {
+  display: flex;
+  gap: 60px;
+  margin: 40px 0;
+  background: rgba(255,255,255,0.05);
+  padding: 32px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.stat-item h3 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin: 0;
+  background: linear-gradient(45deg, #1db954, #1ed760);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.stat-item small {
+  font-size: 1.1rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.btn-edit, .btn-delete, .btn-add-song, .btn-add-album {
+  padding: 16px 36px;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.4s;
+  min-width: 180px;
+}
+
+.btn-edit { background: #ff9800; color: black; }
+.btn-delete { background: #f44336; }
+.btn-add-song { background: #4caf50; }
+.btn-add-album { background: #2196f3; }
+
+.action-buttons button:hover, .action-buttons a:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Songs Section */
+.songs-section {
+  max-width: 1400px;
+  margin: 80px auto 0;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 32px;
+  color: #fff;
+}
+
+.songs-table-wrapper {
+  background: #181818;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.songs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.songs-table th {
+  text-align: left;
+  padding: 20px;
+  background: #282828;
+  color: #b3b3b3;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.songs-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #282828;
+}
+
+.song-row:hover {
+  background: #2a2a2a;
+}
+
+.index {
+  color: #b3b3b3;
+  width: 50px;
+}
+
+.cover-cell img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.title-cell {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.duration-cell {
+  color: #b3b3b3;
+  font-family: monospace;
+}
+
+/* Empty state */
+.empty-songs {
+  text-align: center;
+  padding: 80px 20px;
+  color: #888;
+  font-size: 1.3rem;
+}
+
+.empty-songs a {
+  color: #1db954;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .artist-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .artist-name { font-size: 4.5rem; }
+  .stats-grid { justify-content: center; }
+}
+
+@media (max-width: 576px) {
+  .action-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  .songs-table th, .songs-table td {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+}
